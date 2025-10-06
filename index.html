@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Générateur de mot de passe</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&family=Raleway:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://kit.fontawesome.com/ab9e2b8d01.js" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <div class="main-container">
+   <header>
+    <h1>Votre mot de passe</h1>
+   </header>
+
+   <main>
+    <div class="mdp-entre">
+      <input type="text" id="mot-de-passe" autocomplete="off" spellcheck="false" aria-describedby="msg-copy" readonly>
+      <label for="mot-de-passe" class="mdp-entre-label-hidden">Mot de passe</label>
+      <div class="copybutton-message-container">
+      <button type="button" id="copy-button" aria-label="Copier le mot de passe" disabled><i class="fa-solid fa-copy"></i></button>
+      <p id="msg-copy" role="status" aria-live="polite" class="is-hidden">Copié !</p>
+      </div>
+    </div>
+
+    <div class="mdp-cursor">
+      <label for="mdp-size">Taille du mot de passe: <output id="mdp-size-value" for="mdp-size"></output></label>
+      <input type="range" min="8" max="30" value="19" id="mdp-size">
+    </div>
+
+<fieldset class="checkbox-container">
+  <legend class="legend-hidden">Options de composition</legend>
+    <div class="mdp-checkbox">
+      <div>
+      <input type="checkbox" id="check1" checked>
+      <label for="check1">Contient des caractères minuscules</label>
+</div>
+
+<div>
+      <input type="checkbox" id="check2" checked>
+      <label for="check2">Contient des caractères majuscules</label>
+      </div>
+
+      <div>
+      <input type="checkbox" id="check3" checked>
+      <label for="check3">Contient des nombres</label>
+</div>
+
+<div>
+      <input type="checkbox" id="check4" checked>
+      <label for="check4">Contient des symboles spéciaux</label>
+      </div>
+    </div>
+    </fieldset>
+    
+    <div class="button-container">
+    <button type="button" id="generate-button">GÉNÉRER</button>
+    </div>
+ <p id="msg-generate" role="status" aria-live="polite" class="is-hidden">Veuillez cocher au moins une option</p>
+</div>
+   </main>
+
+   </div>
+    <script src="app.js"></script>
+  </body>
+</html>

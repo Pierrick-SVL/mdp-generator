@@ -1,0 +1,179 @@
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Open sans, Helvetica, sans-serif;
+  background: rgb(28, 27, 27);
+  padding: clamp(20px, 5vw, 50px) 10px 10px;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-container {
+  display: flex;
+  flex-direction: column;
+}
+
+h1 {
+  font-size: 0.7rem;
+  font-weight: 400;
+  margin-bottom: 5px;
+}
+
+.mdp-entre {
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+.copybutton-message-container {
+  position: relative;
+  display: flex;
+}
+
+#msg-copy {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  margin-top: 5px;
+  pointer-events: none;
+  transition: opacity .2s ease-in-out, transform .2s ease-in-out, visibility 0s .2s;
+  animation: copy-text-apparition 3s ease-in-out forwards;
+}
+
+@keyframes copy-text-apparition {
+  0% {
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+    /* apparaît progressivement */
+  }
+
+  80% {
+    opacity: 1;
+    /* reste visible ici */
+  }
+
+  100% {
+    opacity: 0;
+    /* puis disparaît */
+  }
+}
+
+#copy-button {
+  padding-right: 5px;
+  padding-left: 5px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  cursor: pointer;
+  background-color: rgb(28, 27, 27);
+  color: white;
+  border: 1px solid white;
+}
+
+#copy-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mdp-entre-label-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mdp-cursor {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.7rem;
+}
+
+.mdp-cursor label {
+  margin-bottom: 5px;
+}
+
+.mdp-cursor input {
+  margin-bottom: 20px;
+  width: 50%;
+}
+
+#mdp-size {
+  width: 100%;
+}
+
+.checkbox-container {
+  border: none;
+}
+
+.legend-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mdp-checkbox {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.7rem;
+}
+
+.mdp-checkbox div {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.button-container {
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+#generate-button {
+  padding-right: 20px;
+  padding-left: 20px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  cursor: pointer;
+  background-color: rgb(28, 27, 27);
+  color: white;
+  border: 1px solid white;
+  margin-bottom: 10px;
+}
+
+#msg-generate {
+  font-size: 0.7rem;
+  position: absolute;
+}
+
+.is-hidden {
+  display: none;
+}
